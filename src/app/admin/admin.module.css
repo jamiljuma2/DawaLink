@@ -1,0 +1,665 @@
+.page {
+  min-height: 100vh;
+  padding: 34px 0 76px;
+  background: #f6f8f5;
+}
+
+.back {
+  display: inline-flex;
+  margin-bottom: 22px;
+  color: #287d18;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.header {
+  margin-bottom: 22px;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+  color: #243d1c;
+  font-size: 34px;
+  line-height: 1.12;
+}
+
+.header p {
+  margin: 0;
+  color: #66745f;
+  font-size: 14px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #287d18;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.console {
+  display: grid;
+  gap: 16px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  display: flex;
+  min-width: 0;
+  min-height: 82px;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #dfe7dc;
+  border-radius: 10px;
+  background: #fff;
+  padding: 13px;
+}
+
+.metricIcon,
+.sectionIcon,
+.facilityIcon,
+.reportIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.metricIcon {
+  width: 38px;
+  height: 38px;
+}
+
+.green {
+  background: #eaf4e7;
+  color: #287d18;
+}
+
+.amber {
+  background: #fff5dc;
+  color: #946c0c;
+}
+
+.blue {
+  background: #eaf2f8;
+  color: #34739a;
+}
+
+.teal {
+  background: #e8f5f2;
+  color: #17806e;
+}
+
+.red {
+  background: #fff0ed;
+  color: #ad5144;
+}
+
+.metricLabel,
+.metric strong {
+  display: block;
+}
+
+.metricLabel {
+  color: #66745f;
+  font-size: 10px;
+}
+
+.metric strong {
+  margin-top: 5px;
+  color: #243d1c;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.section {
+  min-width: 0;
+  border: 1px solid #dfe7dc;
+  border-radius: 11px;
+  background: #fff;
+  padding: 17px;
+  box-shadow: 0 8px 24px rgba(46, 77, 36, 0.045);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sectionHeader h2 {
+  margin: 0 0 4px;
+  color: #243d1c;
+  font-size: 17px;
+}
+
+.sectionHeader p {
+  margin: 0;
+  color: #66745f;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.count {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf5ea;
+  color: #287d18;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.facilityList,
+.reportList {
+  display: grid;
+  gap: 8px;
+}
+
+.facilityRow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #e6ece3;
+  border-radius: 9px;
+}
+
+.facilityIcon,
+.reportIcon {
+  width: 40px;
+  height: 40px;
+  background: #edf5ea;
+  color: #287d18;
+}
+
+.facilityDetails {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.facilityDetails strong {
+  overflow: hidden;
+  color: #243d1c;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.facilityDetails span,
+.facilityDetails small {
+  color: #66745f;
+  font-size: 10px;
+}
+
+.status {
+  border-radius: 30px;
+  padding: 6px 8px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.statusApproved {
+  background: #edf6e9;
+  color: #287d18;
+}
+
+.statusPending {
+  background: #fff5dc;
+  color: #8c670f;
+}
+
+.statusMuted {
+  background: #f0f2ef;
+  color: #66745f;
+}
+
+.facilityActions {
+  display: flex;
+  gap: 5px;
+}
+
+.facilityActions button,
+.statusButton,
+.approveButton,
+.reportActions button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #dfe7dc;
+  border-radius: 7px;
+  background: #fff;
+  padding: 0 8px;
+  color: #4a5c43;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.facilityActions .approveButton,
+.approveButton {
+  border-color: #287d18;
+  background: #287d18;
+  color: #fff;
+}
+
+.toolsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.sectionIcon {
+  width: 38px;
+  height: 38px;
+  background: #edf5ea;
+  color: #287d18;
+}
+
+.formGrid,
+.accessForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.formGrid label,
+.accessForm label {
+  display: block;
+  min-width: 0;
+  color: #4a5c43;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.formGrid .input,
+.accessForm .input {
+  display: block;
+  width: 100%;
+  height: 41px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+.formWide {
+  grid-column: 1/-1;
+}
+
+.primaryButton {
+  display: inline-flex;
+  min-height: 41px;
+  grid-column: 1/-1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 7px;
+  background: #287d18;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.accessForm {
+  grid-template-columns: 1fr;
+}
+
+.reportRow {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid #e6ece3;
+  border-radius: 9px;
+}
+
+.reportIcon {
+  width: 38px;
+  height: 38px;
+  background: #fff0ed;
+  color: #ad5144;
+}
+
+.reportDetails {
+  min-width: 0;
+}
+
+.reportDetails strong,
+.reportDetails span,
+.reportDetails time {
+  display: block;
+}
+
+.reportDetails strong {
+  color: #243d1c;
+  font-size: 12px;
+}
+
+.reportDetails span,
+.reportDetails time {
+  margin-top: 3px;
+  color: #66745f;
+  font-size: 10px;
+}
+
+.reportDetails p {
+  margin: 8px 0 5px;
+  color: #4a5c43;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.reportActions {
+  display: flex;
+  gap: 5px;
+}
+
+.empty {
+  border: 1px dashed #d7e1d3;
+  border-radius: 8px;
+  padding: 22px 14px;
+  color: #66745f;
+  font-size: 11px;
+  text-align: center;
+}
+
+.success,
+.error {
+  margin: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+}
+
+.success {
+  background: #edf6e9;
+  color: #287d18;
+}
+
+.error {
+  background: #fff0ed;
+  color: #ad5144;
+}
+
+@media (max-width: 1000px) {
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .facilityRow {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+
+  .facilityActions {
+    grid-column: 2/-1;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 25px 0 54px;
+  }
+
+  .header h1 {
+    font-size: 29px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .reportRow {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .reportActions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .metrics {
+    gap: 7px;
+  }
+
+  .metric {
+    min-height: 70px;
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .metricIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .metricLabel {
+    font-size: 9px;
+  }
+
+  .facilityRow {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .facilityIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .status,
+  .facilityActions {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .facilityActions {
+    flex-wrap: wrap;
+  }
+
+  .formGrid,
+  .accessForm {
+    grid-template-columns: 1fr;
+  }
+
+  .formWide,
+  .primaryButton {
+    grid-column: auto;
+  }
+
+  .reportActions {
+    flex-wrap: wrap;
+  }
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.chartCard {
+  min-width: 0;
+  min-height: 214px;
+  border: 1px solid #dfe7dc;
+  border-radius: 10px;
+  background: #fff;
+  padding: 15px;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chartHeader h2 {
+  margin: 0;
+  color: #243d1c;
+  font-size: 15px;
+}
+
+.chartHeader > strong {
+  color: #243d1c;
+  font-size: 20px;
+  line-height: 1;
+  text-align: right;
+}
+
+.chartHeader > strong small {
+  display: block;
+  margin-top: 5px;
+  color: #66745f;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.statusBar {
+  display: flex;
+  height: 13px;
+  overflow: hidden;
+  margin: 24px 0 17px;
+  border-radius: 20px;
+  background: #f0f3ef;
+}
+
+.statusBar > span {
+  min-width: 0;
+  height: 100%;
+}
+
+.chartPending {
+  background: #e7b64f;
+}
+
+.chartApproved {
+  background: #328a3c;
+}
+
+.chartRejected {
+  background: #d97969;
+}
+
+.chartSuspended {
+  background: #8a9385;
+}
+
+.chartLegend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+}
+
+.chartLegend > div {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.chartLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chartLegend span {
+  color: #66745f;
+  font-size: 10px;
+}
+
+.chartLegend strong {
+  color: #243d1c;
+  font-size: 10px;
+}
+
+.activityChart {
+  display: flex;
+  height: 132px;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  margin-top: 18px;
+  border-bottom: 1px solid #e8eee5;
+  padding: 0 5px;
+}
+
+.activityColumn {
+  display: grid;
+  height: 100%;
+  flex: 1 1 0;
+  grid-template-rows: 14px minmax(0, 1fr) 18px;
+  justify-items: center;
+  align-items: end;
+  gap: 4px;
+}
+
+.activityValue {
+  color: #66745f;
+  font-size: 9px;
+}
+
+.activityTrack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.activityBar {
+  width: min(24px, 72%);
+  min-height: 2px;
+  border-radius: 5px 5px 0 0;
+  background: #4a9b50;
+  transition: height 180ms ease;
+}
+
+.activityLabel {
+  color: #66745f;
+  font-size: 9px;
+}
+
+.chartLoading {
+  display: grid;
+  min-height: 132px;
+  place-items: center;
+  color: #66745f;
+  font-size: 11px;
+}
+
+@media (max-width: 760px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}
