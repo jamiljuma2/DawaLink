@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import {useState} from 'react';
 import {counties} from '@/lib/kenya';
+import PasswordField from '@/components/password-field';
 
 export default function FacilityRegistration(){
 	const [error,setError]=useState('');
@@ -29,7 +30,7 @@ export default function FacilityRegistration(){
 			<section className="facility-signup-section"><h2>Administrator account</h2><div className="facility-signup-fields">
 				<label>Full name<input className="input" name="ownerName" autoComplete="name" required minLength={2}/></label>
 				<label>Email<input className="input" name="email" type="email" autoComplete="email" required/></label>
-				<label className="facility-field-wide">Password <small>At least 12 characters</small><input className="input" name="password" type="password" autoComplete="new-password" minLength={12} required/></label>
+				<PasswordField label="Password" hint="At least 12 characters" wrapperClassName="facility-field-wide" inputClassName="input" name="password" autoComplete="new-password" minLength={12} required/>
 			</div></section>
 			<section className="facility-signup-section"><h2>Facility details</h2><div className="facility-signup-fields">
 				<label>Facility name<input className="input" name="facilityName" required/></label>

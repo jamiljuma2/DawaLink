@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {ArrowRight,Building2,CheckCircle2,UserRound} from 'lucide-react';
 import {useState} from 'react';
 import AuthShell from '@/components/auth-shell';
+import PasswordField from '@/components/password-field';
 import styles from './register.module.css';
 
 export default function Register(){
@@ -17,7 +18,7 @@ export default function Register(){
       <form className="auth-form" onSubmit={submit}>
         <label className="auth-field"><span>Full name</span><input name="name" required minLength={2}/></label>
         <label className="auth-field"><span>Email</span><input type="email" name="email" required/></label>
-        <label className="auth-field"><span>Password (12+ characters)</span><input type="password" name="password" minLength={12} required/></label>
+        <PasswordField label="Password" hint="At least 12 characters" name="password" autoComplete="new-password" variant="auth" minLength={12} required/>
         {error&&<p className="auth-error">{error}</p>}
         <button className="auth-submit signup-submit">Create patient account</button>
       </form>
