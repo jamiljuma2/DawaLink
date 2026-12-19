@@ -1,0 +1,161 @@
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #287d18;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  max-width: 620px;
+  margin: 0 0 14px;
+  font-size: 58px;
+  line-height: 1.04;
+}
+
+.hero-intro {
+  max-width: 560px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.home-search {
+  grid-template-columns: minmax(0, 1fr) 174px 142px !important;
+}
+
+@media (max-width: 1000px) {
+  .hero-section {
+    padding: 46px 0 48px;
+  }
+
+  .hero-section .home-hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+  }
+
+  .hero-copy h1 {
+    max-width: 660px;
+    font-size: 46px;
+  }
+
+  .hero-visual-photo {
+    height: 300px;
+  }
+
+  .hero-visual .visual-caption {
+    left: 14px;
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 780px) {
+  .home-search {
+    grid-template-columns: minmax(0, 1fr) 158px !important;
+    gap: 6px;
+  }
+
+  .home-search-field {
+    grid-column: 1/-1;
+    border-right: 0;
+    border-bottom: 1px solid #e4eadf;
+  }
+
+  .home-search-location {
+    min-width: 0;
+  }
+
+  .home-search-submit {
+    width: 100%;
+    height: 50px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .home-search-meta {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-copy h1 {
+    max-width: 600px;
+    font-size: 42px;
+    line-height: 1.08;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 34px 0 40px !important;
+  }
+
+  .hero-kicker {
+    margin-bottom: 9px;
+    font-size: 10px;
+  }
+
+  .hero-copy h1 {
+    max-width: 440px;
+    margin-bottom: 11px;
+    font-size: 36px !important;
+    line-height: 1.1;
+  }
+
+  .hero-intro {
+    max-width: 470px;
+    font-size: 14px !important;
+    line-height: 1.55;
+  }
+
+  .home-search {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 5px;
+    margin-top: 20px !important;
+    padding: 7px !important;
+  }
+
+  .home-search-field {
+    height: 54px;
+    padding: 0 9px;
+  }
+
+  .home-search-location {
+    height: 50px;
+    padding: 6px 9px;
+  }
+
+  .home-search-location select {
+    height: 28px;
+  }
+
+  .home-search-submit {
+    height: 46px;
+  }
+
+  .home-search-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .home-location-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-visual-photo {
+    height: 250px !important;
+  }
+
+  .hero-visual .visual-caption {
+    left: 10px;
+    bottom: 12px;
+  }
+}
