@@ -1,0 +1,58 @@
+.workspaceChoices {
+  display: grid;
+  gap: 10px;
+}
+
+.workspaceCard {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid #d6e7e9;
+  border-radius: 9px;
+  background: #fff;
+  color: #24464c;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.workspaceCard:hover {
+  border-color: #7abac2;
+  background: #f5fbfb;
+}
+
+.workspaceIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e8f4f4;
+  color: #087f91;
+}
+
+.workspaceText {
+  min-width: 0;
+}
+
+.workspaceText strong,
+.workspaceText small {
+  display: block;
+}
+
+.workspaceText strong {
+  font-size: 13px;
+}
+
+.workspaceText small {
+  margin-top: 4px;
+  color: #718487;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.workspaceCard > svg:last-child {
+  color: #087f91;
+}
