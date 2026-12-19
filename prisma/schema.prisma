@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  PATIENT
+  FACILITY_ADMIN
+  FACILITY_STAFF
+  NATIONAL_ADMIN
+}
+
+enum FacilityStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum StockState {
+  AVAILABLE
+  LOW
+  OUT
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+  DISMISSED
+}
+
+enum TokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  name            String
+  passwordHash    String
+  role            Role             @default(PATIENT)
+  emailVerifiedAt DateTime?
+  active          Boolean          @default(true)
+  memberships     Membership[]
+  inventoryEvents InventoryEvent[]
+  reports         StockReport[]
+  authTokens      AuthToken[]
+  savedMedicines  SavedMedicine[]
+  savedFacilities SavedFacility[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model Facility {
+  id                 String          @id @default(cuid())
+  name               String
+  facilityType       String
+  registrationNumber String?         @unique
+  phone              String
+  email              String?
+  address            String
+  county             String
+  subcounty          String
+  town               String
+  latitude           Float?
+  longitude          Float?
+  status             FacilityStatus  @default(PENDING)
+  memberships        Membership[]
+  inventory          Inventory[]
+  reports            StockReport[]
+  savedBy            SavedFacility[]
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  @@index([county, subcounty, town])
+  @@index([status])
+}
+
+model Membership {
+  id         String   @id @default(cuid())
+  userId     String
+  facilityId String
+  permission String   @default("INVENTORY")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, facilityId])
+  @@index([facilityId])
+}
+
+model Medicine {
+  id               String          @id @default(cuid())
+  genericName      String
+  brandName        String?
+  activeIngredient String?
+  strength         String?
+  dosageForm       String?
+  category         String?
+  aliases          String[]        @default([])
+  verified         Boolean         @default(false)
+  active           Boolean         @default(true)
+  inventory        Inventory[]
+  savedBy          SavedMedicine[]
+  createdAt        DateTime        @default(now())
+
+  @@index([genericName])
+  @@index([brandName])
+}
+
+model Inventory {
+  id                String           @id @default(cuid())
+  facilityId        String
+  medicineId        String
+  quantity          Int              @default(0)
+  lowStockThreshold Int              @default(5)
+  expiryDate        DateTime?
+  available         Boolean          @default(true)
+  lastUpdatedAt     DateTime         @updatedAt
+  facility          Facility         @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  medicine          Medicine         @relation(fields: [medicineId], references: [id], onDelete: Restrict)
+  events            InventoryEvent[]
+
+  @@unique([facilityId, medicineId])
+  @@index([medicineId, available, lastUpdatedAt])
+}
+
+model InventoryEvent {
+  id          String    @id @default(cuid())
+  inventoryId String
+  actorId     String
+  oldQuantity Int
+  newQuantity Int
+  note        String?
+  inventory   Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  actor       User      @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  createdAt   DateTime  @default(now())
+
+  @@index([inventoryId, createdAt])
+}
+
+model StockReport {
+  id          String       @id @default(cuid())
+  facilityId  String
+  userId      String?
+  inventoryId String?
+  details     String
+  status      ReportStatus @default(OPEN)
+  facility    Facility     @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  reporter    User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  title     String
+  body      String
+  dedupeKey String?   @unique
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+}
+
+model AuthToken {
+  id        String       @id @default(cuid())
+  userId    String
+  tokenHash String       @unique
+  purpose   TokenPurpose
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime     @default(now())
+
+  @@index([userId, purpose, expiresAt])
+}
+
+model SavedMedicine {
+  userId     String
+  medicineId String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  medicine   Medicine @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@id([userId, medicineId])
+}
+
+model SavedFacility {
+  userId     String
+  facilityId String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  facility   Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@id([userId, facilityId])
+}

@@ -1,0 +1,4 @@
+import {createHash,randomBytes} from 'node:crypto';import {db} from './db';
+export function hashToken(raw:string){return createHash('sha256').update(raw).digest('hex')}
+export async function createAuthToken(userId:string,purpose:'VERIFY_EMAIL'|'RESET_PASSWORD',hours=2){const raw=randomBytes(32).toString('base64url');await db.authToken.create({data:{userId,purpose,tokenHash:hashToken(raw),expiresAt:new Date(Date.now()+hours*3600000)}});return raw}
+export async function sendEmail(to:string,subject:string,html:string){const key=process.env.RESEND_API_KEY,from=process.env.EMAIL_FROM;if(!key||!from)throw new Error('Email delivery is not configured. Set RESEND_API_KEY and EMAIL_FROM.');const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${key}`,'Content-Type':'application/json'},body:JSON.stringify({from,to,subject,html})});if(!response.ok)throw new Error(`Email provider returned ${response.status}`)}

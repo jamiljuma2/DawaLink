@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {db} from '@/lib/db';import {getSession} from '@/lib/auth';
+export async function GET(){const s=await getSession();if(s?.role!=='NATIONAL_ADMIN')return NextResponse.json({error:'National administrator required'},{status:403});const [facilities,users,medicines,openReports,pending]=await Promise.all([db.facility.count(),db.user.count(),db.medicine.count(),db.stockReport.count({where:{status:'OPEN'}}),db.facility.count({where:{status:'PENDING'}})]);return NextResponse.json({facilities,users,medicines,openReports,pending})}

@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {db} from '@/lib/db';import {getSession} from '@/lib/auth';
+export async function GET(){const s=await getSession();if(!s)return NextResponse.json({error:'Unauthorized'},{status:401});const facilities=await db.membership.findMany({where:{userId:s.userId},include:{facility:{select:{id:true,name:true,status:true,county:true,town:true}}}});return NextResponse.json(facilities.map(m=>m.facility))}

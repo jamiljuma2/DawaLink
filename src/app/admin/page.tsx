@@ -1,0 +1,3 @@
+export const dynamic = "force-dynamic";
+import {redirect} from 'next/navigation';import {getSession} from '@/lib/auth';import Link from 'next/link';import AdminConsole from './ui';
+export default async function Admin(){const s=await getSession();if(!s)redirect('/login');if(s.role!=='NATIONAL_ADMIN')return <main className="container" style={{padding:50}}><h1>Administrator access required</h1><p className="muted">National administrator permissions are granted out of band.</p><Link href="/">Return home</Link></main>;return <main className="container" style={{padding:'40px 0'}}><Link href="/">← DawaLink Kenya</Link><h1>National administration</h1><p className="muted">Facility verification, medicine catalog, staff access and reports.</p><AdminConsole/></main>}
