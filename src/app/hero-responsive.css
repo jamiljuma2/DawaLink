@@ -26,6 +26,25 @@
   grid-template-columns: minmax(0, 1fr) 174px 142px !important;
 }
 
+.home-location-button {
+  min-height: 40px;
+  border-color: #c8dcc1;
+  background: #edf5e9;
+  color: #245a20;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.home-location-button:hover {
+  border-color: #a9c99e;
+  background: #e4f0df;
+}
+
+.home-location-button:focus-visible {
+  outline: 2px solid #287d18;
+  outline-offset: 2px;
+}
+
 @media (max-width: 1000px) {
   .hero-section {
     padding: 46px 0 48px;
@@ -228,7 +247,7 @@
 
   .home-location-button {
     width: auto;
-    min-height: 34px;
+    min-height: 38px;
     flex: 0 0 auto;
     gap: 5px;
     padding: 0 9px;

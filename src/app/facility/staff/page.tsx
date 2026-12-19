@@ -49,7 +49,7 @@ export default function Staff(){
 
 	return <main className={styles.page}><div className="container">
 		<Link href="/facility/dashboard" className={styles.back}><ArrowLeft size={15}/>Facility dashboard</Link>
-		<header className={styles.header}><div className={styles.headerIcon}><Users size={22}/></div><div><span className={styles.eyebrow}>Team access</span><h1>Facility staff</h1><p>Invite existing DawaLink users to manage a facility.</p></div></header>
+		<header className={styles.header}><div className={styles.headerIcon}><Users size={22}/></div><div><span className={styles.eyebrow}>Team access</span><h1>Facility staff</h1></div></header>
 
 		<section className={styles.facilityPicker}><div className={styles.pickerHeading}><div className={styles.pickerIcon}><Building2 size={18}/></div><div><h2>Select a facility</h2><p>Choose which facility’s access you want to manage.</p></div></div><label className={styles.selectLabel}><span>Facility</span><select className="input" value={facilityId} onChange={event=>load(event.target.value)}><option value="">Choose facility</option>{facilities.map(facility=><option value={facility.id} key={facility.id}>{facility.name}</option>)}</select></label></section>
 
