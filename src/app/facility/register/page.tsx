@@ -1,1 +1,51 @@
-'use client';import {useState} from 'react';import {counties} from '@/lib/kenya';export default function FacilityRegistration(){const [msg,setMsg]=useState('');async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const body:Record<string,string|number>=Object.fromEntries(f) as Record<string,string|number>;for(const key of ['latitude','longitude'])if(body[key]==='')delete body[key];else body[key]=Number(body[key]);const r=await fetch('/api/facilities',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const x=await r.json();if(r.ok)location.href='/facility/dashboard';else setMsg(x.error?.formErrors?.join(', ')||x.error||'Unable to submit facility')}return <main className="container" style={{maxWidth:720,padding:'40px 0'}}><h1>Register a healthcare facility</h1><p className="muted">Submissions are reviewed before public discovery is enabled. Add coordinates to support distance search and map directions.</p><form className="card" onSubmit={submit} style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14}}>{[['Facility name','name'],['Facility type','facilityType'],['Phone','phone'],['Email','email'],['Street address','address'],['Subcounty','subcounty'],['Town','town']].map(([label,name])=><label key={name}>{label}<input className="input" name={name} required={name!=='email'}/></label>)}<label>County<select className="input" name="county" required><option value="">Select county</option>{counties.map(c=><option key={c}>{c}</option>)}</select></label><label>Latitude<input className="input" type="number" step="any" min="-5" max="5" name="latitude" placeholder="e.g. -1.2864"/></label><label>Longitude<input className="input" type="number" step="any" min="33" max="42" name="longitude" placeholder="e.g. 36.8172"/></label>{msg&&<p style={{color:'#b42318',gridColumn:'1/-1'}}>{msg}</p>}<button className="btn" style={{alignSelf:'end'}}>Submit for review</button></form></main>}
+'use client';
+
+import Link from 'next/link';
+import {useState} from 'react';
+import {counties} from '@/lib/kenya';
+
+export default function FacilityRegistration(){
+	const [error,setError]=useState('');
+
+	async function submit(e:React.FormEvent<HTMLFormElement>){
+		e.preventDefault();
+		setError('');
+		const form=new FormData(e.currentTarget);
+		const body:Record<string,string|number>=Object.fromEntries(form) as Record<string,string|number>;
+		for(const key of ['latitude','longitude']){
+			if(body[key]==='')delete body[key];
+			else if(body[key]!==undefined)body[key]=Number(body[key]);
+		}
+		const response=await fetch('/api/auth/register-facility',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+		const result=await response.json();
+		if(response.ok)location.href='/facility/dashboard';
+		else setError(result.error?.formErrors?.join(', ')||result.error||'Unable to register facility.');
+	}
+
+	return <main className="facility-signup-page"><div className="facility-signup-container">
+		<Link href="/register" className="facility-signup-back">← Back to account type</Link>
+		<header className="facility-signup-header"><span>Healthcare facility</span><h1>Create a facility account</h1><p>Set up administrator access and submit your facility for review.</p></header>
+		<form className="facility-signup-form" onSubmit={submit}>
+			<section className="facility-signup-section"><h2>Administrator account</h2><div className="facility-signup-fields">
+				<label>Full name<input className="input" name="ownerName" autoComplete="name" required minLength={2}/></label>
+				<label>Email<input className="input" name="email" type="email" autoComplete="email" required/></label>
+				<label className="facility-field-wide">Password <small>At least 12 characters</small><input className="input" name="password" type="password" autoComplete="new-password" minLength={12} required/></label>
+			</div></section>
+			<section className="facility-signup-section"><h2>Facility details</h2><div className="facility-signup-fields">
+				<label>Facility name<input className="input" name="facilityName" required/></label>
+				<label>Facility type<input className="input" name="facilityType" placeholder="Clinic, pharmacy, hospital" required/></label>
+				<label>Phone<input className="input" name="phone" type="tel" autoComplete="tel" required/></label>
+				<label>Facility email <small>Optional</small><input className="input" name="facilityEmail" type="email"/></label>
+				<label className="facility-field-wide">Street address<input className="input" name="address" autoComplete="street-address" required/></label>
+				<label>County<select className="input" name="county" required defaultValue=""><option value="" disabled>Select county</option>{counties.map(county=><option key={county}>{county}</option>)}</select></label>
+				<label>Subcounty<input className="input" name="subcounty" required/></label>
+				<label>Town<input className="input" name="town" required/></label>
+				<label>Latitude <small>Optional</small><input className="input" type="number" step="any" min="-5" max="5" name="latitude" placeholder="e.g. -1.2864"/></label>
+				<label>Longitude <small>Optional</small><input className="input" type="number" step="any" min="33" max="42" name="longitude" placeholder="e.g. 36.8172"/></label>
+			</div></section>
+			<p className="facility-review-note">Your account is ready immediately. The facility will remain pending until an administrator reviews it.</p>
+			{error&&<p className="facility-signup-error" role="alert">{error}</p>}
+			<button className="facility-signup-submit">Create facility account</button>
+		</form>
+	</div></main>;
+}
