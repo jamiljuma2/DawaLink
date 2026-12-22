@@ -558,6 +558,29 @@
 .editorial-footer .brand img{max-height:70px}
 .auth-brand img{width:180px!important;height:auto!important;max-height:70px!important}
 @media(max-width:680px){.editorial-nav{height:74px;gap:10px}.editorial-header .brand{max-width:150px;padding:3px 6px;border-radius:8px}.editorial-header .brand img{max-height:56px}.auth-brand img{width:150px!important;max-height:58px!important}}
+.facility-signup-page{padding:28px 20px 72px;background:radial-gradient(ellipse at 50% 0,#e5f4f0 0,transparent 48%),#f5f8f7}
+.facility-signup-container{width:min(920px,100%)}
+.facility-signup-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.facility-signup-topbar .brand{width:min(190px,38vw);padding:4px 8px;border:1px solid #dbe7e3;border-radius:12px;background:#fff}
+.facility-signup-topbar .brand img{max-height:70px}
+.facility-signup-back{min-height:42px;display:inline-flex;align-items:center;margin:0;padding:0 15px;border:1px solid #d5e3df;border-radius:999px;background:#fff;color:var(--teal);font-size:12px;font-weight:700;text-decoration:none}
+.facility-signup-header{margin-bottom:22px}
+.facility-signup-header>span{display:inline-flex;align-items:center;min-height:28px;margin:0;padding:0 11px;border:1px solid #cde6e0;border-radius:999px;background:#e9f6f2;color:#147b71;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.facility-signup-header h1{margin:12px 0 8px;color:var(--navy);font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4vw,40px);font-weight:400;letter-spacing:-.6px;line-height:1.12}
+.facility-signup-header p{color:#657873;font-size:14px;line-height:1.6}
+.facility-signup-form{gap:12px;padding:14px;border:1px solid #dbe7e3;border-radius:20px;background:#fff;box-shadow:0 18px 44px #163f3a0d}
+.facility-signup-section{padding:20px;border:1px solid #e0eae7;border-radius:14px;background:#f9fcfb}
+.facility-signup-section h2{margin:0 0 15px;color:#173e42;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:400;letter-spacing:-.2px}
+.facility-signup-fields{gap:15px 16px}
+.facility-signup-fields label{display:block;color:#354f4b;font-size:12px;font-weight:700}
+.facility-signup-fields label small{display:inline;color:#7a8e89;font-size:10px;font-weight:500}
+.facility-signup-fields .input{display:block;width:100%;height:50px;margin:7px 0 0;padding:0 14px;border:1px solid #d6e2de;border-radius:11px;background:#fff;color:#18383c;font-size:14px;box-shadow:0 2px 5px #102e2910;transition:border-color .18s ease,box-shadow .18s ease}
+.facility-signup-fields .input:focus{outline:0;border-color:#16a394;box-shadow:0 0 0 3px #16a39420}
+.facility-signup-fields select.input{appearance:auto;cursor:pointer}
+.facility-review-note{padding:14px 16px;border:1px solid #d8eae4;border-radius:12px;background:#eff8f4;color:#48645d;font-size:12px;line-height:1.55}
+.facility-signup-submit{min-height:50px;border-radius:999px;background:#0d9488;font-size:13px;box-shadow:0 8px 20px #0d948826}
+.facility-signup-submit:hover{background:#087b72}
+@media(max-width:680px){.facility-signup-page{padding:18px 12px 48px}.facility-signup-topbar{margin-bottom:24px}.facility-signup-topbar .brand{width:min(155px,38vw);padding:3px 6px}.facility-signup-topbar .brand img{max-height:58px}.facility-signup-back{min-height:38px;padding:0 11px;font-size:10px}.facility-signup-header{margin-bottom:17px}.facility-signup-header p{font-size:12px}.facility-signup-form{gap:9px;padding:9px;border-radius:16px}.facility-signup-section{padding:15px;border-radius:12px}.facility-signup-section h2{font-size:17px}.facility-signup-fields{grid-template-columns:1fr;gap:13px}.facility-field-wide{grid-column:auto}.facility-signup-fields .input{height:48px}.facility-review-note{font-size:11px}.facility-signup-submit{min-height:48px}}
 .editorial-feature{isolation:isolate;background-color:#f4faf8;background-size:cover;background-position:right center}
 .editorial-feature::before{position:absolute;z-index:0;inset:0;content:"";background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.08) 100%);pointer-events:none}
 .editorial-feature.feature-stock{background-image:url('/med1.webp')}

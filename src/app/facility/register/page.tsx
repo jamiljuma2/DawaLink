@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {useState} from 'react';
 import {counties} from '@/lib/kenya';
 import PasswordField from '@/components/password-field';
+import Brand from '@/components/brand';
 
 export default function FacilityRegistration(){
 	const [error,setError]=useState('');
@@ -24,7 +25,7 @@ export default function FacilityRegistration(){
 	}
 
 	return <main className="facility-signup-page"><div className="facility-signup-container">
-		<Link href="/register" className="facility-signup-back">← Back to account type</Link>
+		<div className="facility-signup-topbar"><Brand width={190}/><Link href="/register" className="facility-signup-back">← Back to account type</Link></div>
 		<header className="facility-signup-header"><span>Healthcare facility</span><h1>Create a facility account</h1><p>Set up administrator access and submit your facility for review.</p></header>
 		<form className="facility-signup-form" onSubmit={submit}>
 			<section className="facility-signup-section"><h2>Administrator account</h2><div className="facility-signup-fields">
