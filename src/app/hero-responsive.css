@@ -563,3 +563,14 @@
 .editorial-feature.feature-stock{background-image:url('/med1.webp')}
 .editorial-feature.feature-nearby{background-image:url('/med2-facility.webp');background-size:cover;background-position:center center}
 .editorial-feature h3,.editorial-feature p,.editorial-feature>a{z-index:1}
+@media(max-width:680px){
+  .editorial-feature{min-height:0;padding:0;border-radius:15px;background:#fff;background-image:none!important}
+  .editorial-feature::before{display:none}
+  .editorial-feature .feature-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px}
+  .editorial-feature h3{margin:0 0 8px;font-size:23px;line-height:1.16}
+  .editorial-feature p{max-width:100%;font-size:12px;line-height:1.55}
+  .editorial-feature>a{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-top:13px;font-size:11px;white-space:nowrap}
+  .feature-photo{display:block;width:100%;height:142px;flex:0 0 142px;background-repeat:no-repeat;background-size:cover}
+  .feature-photo-stock{background-image:url('/med1-mobile.webp');background-position:center center}
+  .feature-photo-nearby{background-image:url('/med2-facility.webp');background-position:center 56%}
+}

@@ -52,8 +52,8 @@ export default function Home() {
         </div>
         <PublicDiscovery />
         <div className="container editorial-feature-grid">
-          <article className="editorial-feature feature-stock"><h3>Know what has been reported.</h3><p>Search by medicine name, brand or active ingredient. See reported stock and when it was last updated.</p><Link href="/search">Explore medicine search <ArrowRight size={16} /></Link></article>
-          <article className="editorial-feature feature-nearby"><h3>Find a facility in your area.</h3><p>Browse participating healthcare facilities by county, town and subcounty, then contact them directly.</p><Link href="/facilities">Explore facilities <ArrowRight size={16} /></Link></article>
+          <article className="editorial-feature feature-stock"><div className="feature-content"><h3>Know what has been reported.</h3><p>Search by medicine name, brand or active ingredient. See reported stock and when it was last updated.</p><Link href="/search">Explore medicine search</Link></div><div className="feature-photo feature-photo-stock" aria-hidden="true" /></article>
+          <article className="editorial-feature feature-nearby"><div className="feature-content"><h3>Find a facility in your area.</h3><p>Browse participating healthcare facilities by county, town and subcounty, then contact them directly.</p><Link href="/facilities">Explore facilities</Link></div><div className="feature-photo feature-photo-nearby" aria-hidden="true" /></article>
         </div>
       </section>
 
