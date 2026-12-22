@@ -581,6 +581,24 @@
 .facility-signup-submit{min-height:50px;border-radius:999px;background:#0d9488;font-size:13px;box-shadow:0 8px 20px #0d948826}
 .facility-signup-submit:hover{background:#087b72}
 @media(max-width:680px){.facility-signup-page{padding:18px 12px 48px}.facility-signup-topbar{margin-bottom:24px}.facility-signup-topbar .brand{width:min(155px,38vw);padding:3px 6px}.facility-signup-topbar .brand img{max-height:58px}.facility-signup-back{min-height:38px;padding:0 11px;font-size:10px}.facility-signup-header{margin-bottom:17px}.facility-signup-header p{font-size:12px}.facility-signup-form{gap:9px;padding:9px;border-radius:16px}.facility-signup-section{padding:15px;border-radius:12px}.facility-signup-section h2{font-size:17px}.facility-signup-fields{grid-template-columns:1fr;gap:13px}.facility-field-wide{grid-column:auto}.facility-signup-fields .input{height:48px}.facility-review-note{font-size:11px}.facility-signup-submit{min-height:48px}}
+@media(prefers-reduced-motion:no-preference){
+  :where(a,button,[role="button"],summary,.btn,.btn-secondary,.editorial-button,.facility-card,.step-card,.public-report-card,.public-facility-card,.editorial-feature,.signup-account-type){transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+  :where(button,[role="button"],.btn,.btn-secondary,.editorial-button,.facility-signup-submit,.home-search-submit,.results-search-submit,.results-location-button):active{transform:translateY(1px) scale(.985)}
+  .facility-card:hover,.step-card:hover,.public-report-card:hover,.public-facility-card:hover,.editorial-feature:hover{transform:translateY(-3px);box-shadow:0 14px 34px #123b4a12}
+  .editorial-feature .feature-art,.feature-orbit,.feature-map-lines,.photo-badge,.visual-caption{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+  .editorial-feature:hover .feature-art{transform:scale(1.025)}
+  .editorial-feature:hover .feature-orbit,.editorial-feature:hover .feature-map-lines{transform:translateY(-4px)}
+  .hero-visual:hover .photo-badge{transform:translateY(-2px)}
+  .hero-visual:hover .visual-caption{transform:translateY(-3px)}
+  .mobile-nav-menu[open] .mobile-nav-panel{animation:menu-enter .2s ease-out both;transform-origin:top right}
+  .editorial-hero-content>*{animation:content-enter .55s cubic-bezier(.2,.7,.2,1) both}
+  .editorial-hero-content>*:nth-child(2){animation-delay:.07s}
+  .editorial-hero-content>*:nth-child(3){animation-delay:.14s}
+  .editorial-hero-content>*:nth-child(4){animation-delay:.21s}
+  .auth-card,.facility-signup-container{animation:content-enter .42s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes content-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes menu-enter{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
 .editorial-feature{isolation:isolate;background-color:#f4faf8;background-size:cover;background-position:right center}
 .editorial-feature::before{position:absolute;z-index:0;inset:0;content:"";background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.08) 100%);pointer-events:none}
 .editorial-feature.feature-stock{background-image:url('/med1.webp')}
