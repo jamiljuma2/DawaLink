@@ -18,7 +18,7 @@ export default function AuthShell({
       <section className="auth-card">
         <div className="auth-form-panel">
           <Link href="/" className="auth-brand" aria-label="DawaLink home">
-            <Image src="/dawalink-logo-cropped.png" alt="DawaLink" width={112} height={112} priority />
+            <Image src="/dawalink-mark.webp" alt="DawaLink" width={112} height={112} priority />
           </Link>
           <div className={eyebrow === 'Sign up' ? 'auth-form-content auth-signup-content' : 'auth-form-content'}>
             <div className="auth-tabs" aria-label="Authentication options">

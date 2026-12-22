@@ -7,7 +7,7 @@
 .back {
   display: inline-flex;
   margin-bottom: 22px;
-  color: #287d18;
+  color: #0d9488;
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
@@ -19,21 +19,21 @@
 
 .header h1 {
   margin: 0 0 6px;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 34px;
   line-height: 1.12;
 }
 
 .header p {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 14px;
 }
 
 .eyebrow {
   display: block;
   margin-bottom: 5px;
-  color: #287d18;
+  color: #0d9488;
   font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
   min-height: 82px;
   align-items: center;
   gap: 11px;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   background: #fff;
   padding: 13px;
@@ -78,8 +78,8 @@
 }
 
 .green {
-  background: #eaf4e7;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .amber {
@@ -93,8 +93,8 @@
 }
 
 .teal {
-  background: #e8f5f2;
-  color: #17806e;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .red {
@@ -108,20 +108,20 @@
 }
 
 .metricLabel {
-  color: #66745f;
+  color: #64748b;
   font-size: 10px;
 }
 
 .metric strong {
   margin-top: 5px;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 21px;
   line-height: 1;
 }
 
 .section {
   min-width: 0;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 11px;
   background: #fff;
   padding: 17px;
@@ -138,13 +138,13 @@
 
 .sectionHeader h2 {
   margin: 0 0 4px;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 17px;
 }
 
 .sectionHeader p {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 11px;
   line-height: 1.45;
 }
@@ -156,8 +156,8 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
   font-size: 11px;
   font-weight: 800;
 }
@@ -183,8 +183,8 @@
 .reportIcon {
   width: 40px;
   height: 40px;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .facilityDetails {
@@ -195,7 +195,7 @@
 
 .facilityDetails strong {
   overflow: hidden;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -203,7 +203,7 @@
 
 .facilityDetails span,
 .facilityDetails small {
-  color: #66745f;
+  color: #64748b;
   font-size: 10px;
 }
 
@@ -217,7 +217,7 @@
 
 .statusApproved {
   background: #edf6e9;
-  color: #287d18;
+  color: #0d9488;
 }
 
 .statusPending {
@@ -227,7 +227,7 @@
 
 .statusMuted {
   background: #f0f2ef;
-  color: #66745f;
+  color: #64748b;
 }
 
 .facilityActions {
@@ -244,7 +244,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 7px;
   background: #fff;
   padding: 0 8px;
@@ -256,8 +256,8 @@
 
 .facilityActions .approveButton,
 .approveButton {
-  border-color: #287d18;
-  background: #287d18;
+  border-color: #0d9488;
+  background: #0d9488;
   color: #fff;
 }
 
@@ -271,8 +271,8 @@
 .sectionIcon {
   width: 38px;
   height: 38px;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .formGrid,
@@ -314,7 +314,7 @@
   gap: 7px;
   border: 0;
   border-radius: 7px;
-  background: #287d18;
+  background: #0d9488;
   color: #fff;
   font-size: 11px;
   font-weight: 800;
@@ -353,14 +353,14 @@
 }
 
 .reportDetails strong {
-  color: #243d1c;
+  color: #123b4a;
   font-size: 12px;
 }
 
 .reportDetails span,
 .reportDetails time {
   margin-top: 3px;
-  color: #66745f;
+  color: #64748b;
   font-size: 10px;
 }
 
@@ -380,7 +380,7 @@
   border: 1px dashed #d7e1d3;
   border-radius: 8px;
   padding: 22px 14px;
-  color: #66745f;
+  color: #64748b;
   font-size: 11px;
   text-align: center;
 }
@@ -395,7 +395,7 @@
 
 .success {
   background: #edf6e9;
-  color: #287d18;
+  color: #0d9488;
 }
 
 .error {
@@ -510,7 +510,7 @@
 .chartCard {
   min-width: 0;
   min-height: 214px;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   background: #fff;
   padding: 15px;
@@ -525,12 +525,12 @@
 
 .chartHeader h2 {
   margin: 0;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 15px;
 }
 
 .chartHeader > strong {
-  color: #243d1c;
+  color: #123b4a;
   font-size: 20px;
   line-height: 1;
   text-align: right;
@@ -539,7 +539,7 @@
 .chartHeader > strong small {
   display: block;
   margin-top: 5px;
-  color: #66745f;
+  color: #64748b;
   font-size: 9px;
   font-weight: 500;
 }
@@ -594,12 +594,12 @@
 }
 
 .chartLegend span {
-  color: #66745f;
+  color: #64748b;
   font-size: 10px;
 }
 
 .chartLegend strong {
-  color: #243d1c;
+  color: #123b4a;
   font-size: 10px;
 }
 
@@ -625,7 +625,7 @@
 }
 
 .activityValue {
-  color: #66745f;
+  color: #64748b;
   font-size: 9px;
 }
 
@@ -646,7 +646,7 @@
 }
 
 .activityLabel {
-  color: #66745f;
+  color: #64748b;
   font-size: 9px;
 }
 
@@ -654,7 +654,7 @@
   display: grid;
   min-height: 132px;
   place-items: center;
-  color: #66745f;
+  color: #64748b;
   font-size: 11px;
 }
 

@@ -19,7 +19,7 @@ export default async function Dashboard(){
 		<header className={styles.header}>
 			<div className={styles.facilityIdentity}>
 				<div className={styles.facilityIcon}><Building2 size={22}/></div>
-				<div><span className={styles.eyebrow}>Facility workspace</span><h1>{member.facility.name}</h1><p><MapPin size={14}/>{member.facility.town}, {member.facility.county}</p></div>
+				<div><h1>{member.facility.name}</h1><p><MapPin size={14}/>{member.facility.town}, {member.facility.county}</p></div>
 			</div>
 			<span className={`${styles.status} ${approved?styles.approved:styles.pending}`}><span/>{approved?'Approved':member.facility.status.charAt(0)+member.facility.status.slice(1).toLowerCase()}</span>
 		</header>
@@ -32,7 +32,7 @@ export default async function Dashboard(){
 		</div>
 
 		<section className={styles.inventorySection}>
-			<div className={styles.sectionHeader}><div><span className={styles.eyebrow}>Stock overview</span><h2>Inventory</h2><p>Manage the medicines and quantities reported by your facility.</p></div><div className={styles.actions}><Link href={`/facility/inventory?facilityId=${member.facilityId}`} className={styles.primaryAction}>Manage inventory<ArrowRight size={16}/></Link>{member.permission==='ADMIN'&&<Link href="/facility/staff" className={styles.secondaryAction}>Manage staff</Link>}</div></div>
+			<div className={styles.sectionHeader}><div><h2>Inventory</h2><p>Manage the medicines and quantities reported by your facility.</p></div><div className={styles.actions}><Link href={`/facility/inventory?facilityId=${member.facilityId}`} className={styles.primaryAction}>Manage inventory<ArrowRight size={16}/></Link>{member.permission==='ADMIN'&&<Link href="/facility/staff" className={styles.secondaryAction}>Manage staff</Link>}</div></div>
 			{items.length?<div className={styles.inventoryList}>{items.map(item=><article className={styles.inventoryItem} key={item.id}><div className={styles.itemIcon}><PackageCheck size={19}/></div><div className={styles.itemName}><strong>{item.medicine.genericName}</strong>{item.medicine.strength&&<small>{item.medicine.strength}</small>}</div><div className={styles.itemQuantity}><strong>{item.quantity}</strong><span>units</span></div><div className={styles.itemUpdated}><span>Last updated</span><time>{item.lastUpdatedAt.toLocaleString('en-KE')}</time></div></article>)}</div>:<div className={styles.emptyState}><div className={styles.emptyIcon}><PackageCheck size={23}/></div><h3>No inventory reported yet</h3><p>Add your first medicine and stock quantity to prepare your facility listing.</p><Link href={`/facility/inventory?facilityId=${member.facilityId}`} className={styles.emptyAction}>Add inventory<ArrowRight size={15}/></Link></div>}
 		</section>
 	</div></main>;

@@ -10,7 +10,7 @@
   align-items: center;
   gap: 16px;
   padding: 15px;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 7px 20px rgba(46, 77, 36, 0.05);
@@ -30,14 +30,14 @@
   flex: 0 0 40px;
   place-items: center;
   border-radius: 8px;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .resultIdentity h2 {
   overflow: hidden;
   margin: 0 0 4px;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -45,7 +45,7 @@
 
 .resultIdentity p {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 11px;
   line-height: 1.45;
 }
@@ -58,12 +58,12 @@
 }
 
 .stockDetails > strong {
-  color: #243d1c;
+  color: #123b4a;
   font-size: 12px;
 }
 
 .stockDetails small {
-  color: #66745f;
+  color: #64748b;
   font-size: 10px;
   line-height: 1.35;
 }
@@ -78,7 +78,7 @@
 
 .available {
   background: #edf6e9;
-  color: #287d18;
+  color: #0d9488;
 }
 
 .lowStock {
@@ -99,7 +99,7 @@
   min-height: 34px;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 7px;
   background: #fff;
   padding: 0 9px;
@@ -116,7 +116,7 @@
   gap: 22px;
   margin-top: 16px;
   padding: 22px 24px;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   background: linear-gradient(110deg, #fff 0%, #fbfdf9 100%);
   box-shadow: 0 10px 28px rgba(46, 77, 36, 0.06);
@@ -133,12 +133,22 @@
   background: #f7faf5;
 }
 
-.emptyArtwork img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 5px;
+.emptyArtwork svg {
+  color: #287d78;
 }
+
+.loadingState { display: grid; gap: 10px; margin-top: 20px; }
+.loadingLabel { margin: 0 0 4px; color: #64748b; font-size: 12px; font-weight: 600; }
+.skeletonCard { display: grid; grid-template-columns: 42px minmax(0, 1fr) 110px; align-items: center; gap: 13px; padding: 17px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; }
+.skeletonIcon,.skeletonBar { background: linear-gradient(100deg, #edf2f4 25%, #f8fafb 44%, #edf2f4 63%); background-size: 220% 100%; animation: loadingShimmer 1.5s linear infinite; }
+.skeletonIcon { width: 42px; height: 42px; border-radius: 12px; }
+.skeletonCard>div { display: grid; gap: 8px; }
+.skeletonBar { display: block; width: 52%; height: 9px; border-radius: 999px; }
+.skeletonShort { width: 34%; height: 7px; }
+.skeletonWide { width: 74%; height: 7px; }
+.skeletonStatus { width: 88px; height: 24px; }
+@keyframes loadingShimmer { to { background-position-x: -220%; } }
+@media (prefers-reduced-motion: reduce) { .skeletonIcon,.skeletonBar { animation: none; } }
 
 .emptyCopy {
   max-width: 590px;
@@ -156,14 +166,14 @@
 
 .emptyCopy h2 {
   margin: 7px 0 6px;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 20px;
   line-height: 1.25;
 }
 
 .emptyCopy p {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 13px;
   line-height: 1.55;
 }
@@ -190,16 +200,16 @@
 }
 
 .primaryAction {
-  background: #287d18;
+  background: #0d9488;
   color: #fff;
 }
 
 .primaryAction:hover {
-  background: #206814;
+  background: #0b766e;
 }
 
 .secondaryAction {
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   background: #fff;
   color: #33452d;
 }
@@ -222,8 +232,8 @@
   flex: 0 0 42px;
   place-items: center;
   border-radius: 8px;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .startPrompt h2 {
@@ -233,7 +243,7 @@
 
 .startPrompt p {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 11px;
   line-height: 1.45;
 }

@@ -9,7 +9,7 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 24px;
-  color: #287d18;
+  color: #0d9488;
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
@@ -29,8 +29,8 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 10px;
-  background: #eaf3e7;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .headerIcon {
@@ -41,7 +41,7 @@
 .eyebrow {
   display: block;
   margin-bottom: 4px;
-  color: #287d18;
+  color: #0d9488;
   font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
@@ -49,7 +49,7 @@
 
 .header h1 {
   margin: 0 0 4px;
-  color: #243d1c;
+  color: #123b4a;
   font-size: 30px;
   line-height: 1.15;
 }
@@ -58,7 +58,7 @@
 .pickerHeading p,
 .panelHeading p {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 12px;
 }
 
@@ -68,7 +68,7 @@
   align-items: center;
   gap: 24px;
   padding: 18px;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 11px;
   background: #fff;
   box-shadow: 0 10px 28px rgba(46, 77, 36, 0.06);
@@ -127,7 +127,7 @@
 .addPanel,
 .membersPanel {
   min-width: 0;
-  border: 1px solid #dfe7dc;
+  border: 1px solid #e2e8f0;
   border-radius: 11px;
   background: #fff;
   padding: 17px;
@@ -149,7 +149,7 @@
   margin-top: 2px;
   border: 0;
   border-radius: 8px;
-  background: #287d18;
+  background: #0d9488;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -157,7 +157,7 @@
 }
 
 .assignButton:hover {
-  background: #206814;
+  background: #0b766e;
 }
 
 .membersHeader {
@@ -179,8 +179,8 @@
   height: 29px;
   place-items: center;
   border-radius: 50%;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
   font-size: 11px;
   font-weight: 800;
 }
@@ -207,8 +207,8 @@
   height: 38px;
   place-items: center;
   border-radius: 50%;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .memberInfo {
@@ -224,13 +224,13 @@
 }
 
 .memberInfo strong {
-  color: #243d1c;
+  color: #123b4a;
   font-size: 12px;
 }
 
 .memberInfo small {
   margin-top: 4px;
-  color: #66745f;
+  color: #64748b;
   font-size: 10px;
 }
 
@@ -282,8 +282,8 @@
   height: 52px;
   place-items: center;
   border-radius: 50%;
-  background: #edf5ea;
-  color: #287d18;
+  background: #e6f4f1;
+  color: #0d9488;
 }
 
 .selectPrompt h2 {
@@ -295,7 +295,7 @@
 .noMembers p,
 .memberHint {
   margin: 0;
-  color: #66745f;
+  color: #64748b;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -309,9 +309,9 @@
 .message {
   margin: 13px 0 0;
   border-radius: 8px;
-  background: #edf5ea;
+  background: #e6f4f1;
   padding: 10px 12px;
-  color: #287d18;
+  color: #0d9488;
   font-size: 12px;
 }
 

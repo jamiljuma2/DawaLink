@@ -55,7 +55,7 @@ export default function Inventory(){
 
 	return <main className={styles.page}><div className="container">
 		<Link href="/facility/dashboard" className={styles.back}><ArrowLeft size={15}/>Facility dashboard</Link>
-		<header className={styles.header}><div className={styles.headerIcon}><PackageCheck size={22}/></div><div><span className={styles.eyebrow}>Facility workspace</span><h1>Inventory management</h1><p>Keep medicine quantities and expiry details up to date.</p></div></header>
+		<header className={styles.header}><div className={styles.headerIcon}><PackageCheck size={22}/></div><div><h1>Inventory management</h1><p>Keep medicine quantities and expiry details up to date.</p></div></header>
 
 		<section className={styles.facilityPicker}><div className={styles.pickerHeading}><div className={styles.pickerIcon}><Building2 size={18}/></div><div><h2>Choose a facility</h2><p>Select the location whose inventory you want to update.</p></div></div><label className={styles.selectLabel}><span>Facility</span><select className="input" value={facilityId} onChange={event=>load(event.target.value)}><option value="">Choose your facility</option>{facilities.map(facility=><option key={facility.id} value={facility.id}>{facility.name} · {facility.status}</option>)}</select></label></section>
 
@@ -72,7 +72,7 @@ export default function Inventory(){
 					<button className={styles.saveButton}>Save stock update<ArrowRight size={16}/></button>
 				</form></section>
 
-				<section className={styles.recordsPanel}><div className={styles.recordsHeader}><div><span className={styles.eyebrow}>Stock overview</span><h2>Current records</h2></div><span className={styles.recordCount}>{items.length}</span></div>
+				<section className={styles.recordsPanel}><div className={styles.recordsHeader}><div><h2>Current records</h2></div><span className={styles.recordCount}>{items.length}</span></div>
 					{loading?<p className={styles.recordsHint}>Loading inventory…</p>:items.length?<div className={styles.recordsList}>{items.map(item=>{const state=item.quantity===0?'Out of stock':item.quantity<=item.lowStockThreshold?'Low stock':item.available?'Available':'Unavailable';const stateClass=state==='Available'?styles.available:state==='Low stock'?styles.lowStock:styles.unavailable;return <article className={styles.record} key={item.id}><div className={styles.recordIcon}><PackageCheck size={18}/></div><div className={styles.recordName}><strong>{item.medicine.genericName}</strong><small>{[item.medicine.strength,item.medicine.dosageForm].filter(Boolean).join(' · ')||'Catalog medicine'}</small></div><div className={styles.recordMeta}><strong>{item.quantity}</strong><span>units</span></div><span className={`${styles.stockStatus} ${stateClass}`}>{state}</span><div className={styles.expiry}><CalendarDays size={13}/>{item.expiryDate?`Expires ${new Date(item.expiryDate).toLocaleDateString('en-KE')}`:'No expiry date'}</div></article>})}</div>:<div className={styles.emptyState}><div><PackageCheck size={22}/></div><h3>No stock records yet</h3><p>Add a catalog medicine and its current quantity to start reporting availability.</p></div>}
 				</section>
 			</div>
