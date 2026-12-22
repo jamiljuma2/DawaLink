@@ -42,7 +42,7 @@ export default async function Results({searchParams}:{searchParams:Promise<Param
   const searchLocation=origin?`within ${radiusKm} km of your location`:town&&county?`in ${town}, ${county}`:town?`in ${town}`:county?`in ${county}`:'across all locations';
 
   return <main className="results-page"><div className="container">
-    <Link href="/" className="results-back">← DawaLink Kenya</Link>
+    <Link href="/" className="results-back">← MedKenya Kenya</Link>
     <div className="medicine-search-header"><div><h1>Medicine availability</h1><SearchControls q={q} county={county} town={town} lat={lat} lon={lon} radius={radius}/></div></div>
     <RecentSearches query={q}/>
     {q&&ranked.length>0&&<p className="results-summary"><strong>{ranked.length} {ranked.length===1?'facility':'facilities'}</strong> report availability for “{q}” {searchLocation}.</p>}

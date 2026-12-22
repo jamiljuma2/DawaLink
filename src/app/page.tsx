@@ -42,13 +42,13 @@ export default function Home() {
             <p className="editorial-search-note"><Check size={14} />Reports can change. Call ahead to confirm.</p>
           </div>
         </div>
-        <a className="hero-scroll" href="#about"><span>Discover DawaLink</span><ArrowDown size={15} /></a>
+        <a className="hero-scroll" href="#about"><span>Discover MedKenya</span><ArrowDown size={15} /></a>
       </section>
 
       <section className="editorial-intro" id="about">
         <div className="container intro-layout">
           <div className="intro-heading"><h2>Make the next step <em>with more confidence.</em></h2></div>
-          <p>DawaLink brings medicine availability and healthcare facility information into one simple place. Spend less time making uncertain trips and more time getting the care you need.</p>
+          <p>MedKenya brings medicine availability and healthcare facility information into one simple place. Spend less time making uncertain trips and more time getting the care you need.</p>
         </div>
         <PublicDiscovery />
         <div className="container editorial-feature-grid">
@@ -77,6 +77,6 @@ export default function Home() {
         <div className="container provider-panel"><div><h2>Help people make a more informed journey.</h2><p>Register your facility to share medicine availability with people looking for care in your area.</p></div><Link href="/facility/register" className="editorial-button editorial-button-dark">Register your facility <ArrowRight size={17} /></Link></div>
       </section>
     </main>
-    <footer className="editorial-footer"><div className="container footer-layout"><div><Brand width={210} /><p>Connecting patients to healthcare facilities across Kenya.</p></div><div className="footer-links"><Link href="#about">About DawaLink</Link><Link href="/search">Find medicine</Link><Link href="/facilities">Facilities</Link><Link href="/login">Sign in</Link><Link href="/register">Register</Link><Link href="/facility/register">Provider registration</Link></div><span className="footer-note">Stock may change. Contact the facility to confirm.</span></div></footer>
+    <footer className="editorial-footer"><div className="container footer-layout"><div><Brand width={210} /><p>Connecting patients to healthcare facilities across Kenya.</p></div><div className="footer-links"><Link href="#about">About MedKenya</Link><Link href="/search">Find medicine</Link><Link href="/facilities">Facilities</Link><Link href="/login">Sign in</Link><Link href="/register">Register</Link><Link href="/facility/register">Provider registration</Link></div><span className="footer-note">Stock may change. Contact the facility to confirm.</span></div></footer>
   </>;
 }

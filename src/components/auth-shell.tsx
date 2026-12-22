@@ -17,8 +17,8 @@ export default function AuthShell({
     <main className="auth-page">
       <section className="auth-card">
         <div className="auth-form-panel">
-          <Link href="/" className="auth-brand" aria-label="DawaLink home">
-            <Image src="/dawalink-mark.webp" alt="DawaLink" width={112} height={112} priority />
+          <Link href="/" className="auth-brand" aria-label="MedKenya home">
+            <Image src="/medkenya-wordmark.webp" alt="MedKenya — Find Medicines. Find Care." width={1200} height={465} priority />
           </Link>
           <div className={eyebrow === 'Sign up' ? 'auth-form-content auth-signup-content' : 'auth-form-content'}>
             <div className="auth-tabs" aria-label="Authentication options">
@@ -30,7 +30,7 @@ export default function AuthShell({
             {children}
           </div>
         </div>
-        <div className={`auth-visual-panel ${illustration.panel}`} aria-label="DawaLink medicine availability workspace">
+        <div className={`auth-visual-panel ${illustration.panel}`} aria-label="MedKenya medicine availability workspace">
           <div className={`${illustration.orbit} ${illustration.orbitTop}`} />
           <div className={`${illustration.orbit} ${illustration.orbitBottom}`} />
           <div className={illustration.workspace}>

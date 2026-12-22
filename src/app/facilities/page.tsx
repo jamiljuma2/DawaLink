@@ -28,7 +28,7 @@ export default async function Facilities({searchParams}:{searchParams:Promise<Pa
   const hasFilters=Boolean(county||town||subcounty||name||type||medicine);
 
   return <main className="facilities-page"><div className="container">
-    <Link href="/" className="facilities-back">← DawaLink Kenya</Link>
+    <Link href="/" className="facilities-back">← MedKenya Kenya</Link>
     <header className="facilities-header">
       <div className="facilities-header-copy"><h1>Participating facilities</h1><p>Find a care provider and contact them before you travel.</p></div>
       <div className="facilities-hero-photo"><Image src="/jami1.jpeg" alt="A pharmacist assisting a customer" fill sizes="(max-width: 780px) 100vw, 280px" /></div>

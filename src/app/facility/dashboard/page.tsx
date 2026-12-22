@@ -15,7 +15,7 @@ export default async function Dashboard(){
 	const approved=member.facility.status==='APPROVED';
 
 	return <main className={styles.page}><div className="container">
-		<Link href="/" className={styles.back}>← DawaLink Kenya</Link>
+		<Link href="/" className={styles.back}>← MedKenya Kenya</Link>
 		<header className={styles.header}>
 			<div className={styles.facilityIdentity}>
 				<div className={styles.facilityIcon}><Building2 size={22}/></div>

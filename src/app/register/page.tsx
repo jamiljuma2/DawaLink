@@ -10,7 +10,7 @@ export default function Register(){
   const [error,setError]=useState('');const [done,setDone]=useState('');
   async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const r=await fetch('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)))});const x=await r.json();if(!r.ok)setError(x.error?.formErrors?.[0]||x.error||'Unable to register');else setDone('complete')}
   return <AuthShell title={done?'Account ready':'Create your account'} eyebrow="Sign up">
-    {done?<div className={styles.success}><div className={styles.successIcon}><CheckCircle2 size={26}/></div><p>Your DawaLink account is ready. Sign in to find reported medicine availability and save items for later.</p><Link className={`auth-submit auth-submit-link ${styles.successButton}`} href="/login">Sign in</Link></div>:<>
+    {done?<div className={styles.success}><div className={styles.successIcon}><CheckCircle2 size={26}/></div><p>Your MedKenya account is ready. Sign in to find reported medicine availability and save items for later.</p><Link className={`auth-submit auth-submit-link ${styles.successButton}`} href="/login">Sign in</Link></div>:<>
       <div className="signup-account-types" aria-label="Choose account type">
         <div className="signup-account-type is-selected" aria-current="page"><UserRound size={17}/><span>Patient</span><small>Find medicines</small></div>
         <Link className="signup-account-type" href="/facility/register"><Building2 size={17}/><span>Healthcare facility</span><small>Manage facility stock</small><ArrowRight size={14}/></Link>
