@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Check, MapPin, Menu, Search } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, MapPin, Search } from 'lucide-react';
 import HomeSearch from './home-search';
+import MobileNav from './mobile-nav';
 import Brand from '@/components/brand';
 import PublicDiscovery from './public-discovery';
 import { counties } from '@/lib/kenya';
@@ -24,7 +25,7 @@ export default function Home() {
               <Link href="/login">Sign in</Link>
               <Link href="/register">Register</Link>
             </div>
-            <details className="mobile-nav-menu"><summary aria-label="Open navigation menu"><Menu size={19}/><span>Menu</span></summary><div className="mobile-nav-panel"><Link href="#top">Home</Link><Link href="#availability">Find medicine</Link><Link href="/facilities">Healthcare facilities</Link><Link href="#how">How it works</Link><Link href="#about">About</Link><Link href="/login">Sign in</Link><Link href="/register">Register</Link><Link href="/facility/register">For healthcare providers</Link></div></details>
+            <MobileNav />
           </nav>
         </header>
         <div className="container editorial-hero-content">
