@@ -618,3 +618,15 @@
 .editorial-feature .feature-content>a{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;min-height:42px;margin-top:16px;padding:0 15px;border:1px solid #0d8078;border-radius:999px;background:#0d8078;color:#fff;font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap;transition:background .18s ease,transform .18s ease}
 .editorial-feature .feature-content>a:hover{background:#096d67;transform:translateY(-1px)}
 @media(max-width:680px){.editorial-feature .feature-content>a{min-height:40px;margin-top:13px;padding:0 14px;font-size:11px}}
+@media(max-width:780px) and (prefers-reduced-motion:no-preference){
+  :where(a,button,summary,[role="button"],.btn,.btn-secondary,.editorial-button,.facility-signup-submit,.home-search-submit,.results-search-submit,.results-location-button){touch-action:manipulation}
+  .facility-card:active,.step-card:active,.public-report-card:active,.public-facility-card:active,.editorial-feature:active,.signup-account-type:active{transform:scale(.985);box-shadow:0 5px 16px #123b4a14}
+  .mobile-nav-panel a{transition:background-color .18s ease,color .18s ease,transform .18s ease}
+  .mobile-nav-panel a:active{transform:translateX(3px);background:var(--pale-teal);color:var(--teal)}
+  .editorial-feature .feature-content>a:active,.county-links a:active{transform:translateY(1px) scale(.98)}
+  .editorial-feature,.public-report-card,.public-facility-card,.facility-card,.step-card,.process-steps article{animation:mobile-card-enter .42s cubic-bezier(.2,.7,.2,1) both}
+  .editorial-feature:nth-child(2),.public-report-card:nth-child(2),.public-facility-card:nth-child(2),.facility-card:nth-child(2),.step-card:nth-child(2),.process-steps article:nth-child(2){animation-delay:.06s}
+  .editorial-feature:nth-child(3),.public-report-card:nth-child(3),.public-facility-card:nth-child(3),.facility-card:nth-child(3),.step-card:nth-child(3),.process-steps article:nth-child(3){animation-delay:.12s}
+  .editorial-feature:nth-child(4),.public-report-card:nth-child(4),.public-facility-card:nth-child(4),.facility-card:nth-child(4),.step-card:nth-child(4){animation-delay:.18s}
+  @keyframes mobile-card-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
