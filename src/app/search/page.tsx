@@ -1,7 +1,7 @@
 export const dynamic='force-dynamic';
 
 import Link from 'next/link';
-import {ArrowRight,MapPin,Pill,Search,SearchX} from 'lucide-react';
+import {ArrowRight,MapPin,Search} from 'lucide-react';
 import {db} from '@/lib/db';
 import {distanceKm,freshness} from '@/lib/kenya';
 import SearchControls from './controls';
@@ -45,15 +45,15 @@ export default async function Results({searchParams}:{searchParams:Promise<Param
     <Link href="/" className="results-back">← DawaLink Kenya</Link>
     <div className="medicine-search-header"><div><h1>Medicine availability</h1><SearchControls q={q} county={county} town={town} lat={lat} lon={lon} radius={radius}/></div></div>
     <RecentSearches query={q}/>
-    {q&&<p className="results-summary"><strong>{ranked.length} {ranked.length===1?'facility':'facilities'}</strong> report availability for “{q}” {searchLocation}.</p>}
+    {q&&ranked.length>0&&<p className="results-summary"><strong>{ranked.length} {ranked.length===1?'facility':'facilities'}</strong> report availability for “{q}” {searchLocation}.</p>}
 
     {ranked.length>0?<div className={styles.resultList}>{ranked.map(row=><article className={styles.resultCard} key={row.id}>
       <div className={styles.resultIdentity}><span className={styles.resultIcon}><MapPin size={18}/></span><div><h2>{row.facility.name}</h2><p>{row.facility.facilityType} · {row.facility.town}, {row.facility.county}{row.distance!==null&&` · ${row.distance.toFixed(1)} km`}</p></div></div>
       <div className={styles.stockDetails}><strong>{row.medicine.genericName}{row.medicine.strength?` · ${row.medicine.strength}`:''}</strong><span className={row.quantity<=row.lowStockThreshold?styles.lowStock:styles.available}>{row.quantity<=row.lowStockThreshold?'Low stock':'Reported available'}</span><small>Updated {freshness(row.lastUpdatedAt)} · {row.lastUpdatedAt.toLocaleString('en-KE')}</small></div>
       <div className={styles.resultActions}><a href={`tel:${row.facility.phone}`}>Call facility</a>{row.facility.latitude!==null&&row.facility.longitude!==null&&<a target="_blank" rel="noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${row.facility.latitude},${row.facility.longitude}`}>Directions</a>}<SaveButton type="medicines" id={row.medicineId}/><SaveButton type="facilities" id={row.facilityId}/><ReportButton facilityId={row.facilityId} inventoryId={row.id}/></div>
-    </article>)}</div>:q?<section className={styles.emptyState}><div className={styles.emptyArtwork} aria-hidden="true"><Pill size={54} strokeWidth={1.3}/></div><div className={styles.emptyCopy}><span className={styles.emptyEyebrow}><SearchX size={14}/>No matching reports</span><h2>No stock reports found for “{q}”</h2><p>No participating facility has reported this medicine {searchLocation}. Availability is unknown, not necessarily out of stock.</p><div className={styles.emptyActions}><Link href={`/search?q=${encodeURIComponent(q)}`} className={styles.primaryAction}>Search all counties<ArrowRight size={15}/></Link><Link href="/facilities" className={styles.secondaryAction}>Browse facilities</Link></div></div></section>:<section className={styles.startPrompt}><span><Search size={20}/></span><div><h2>Start with a medicine search</h2></div></section>}
+    </article>)}</div>:q?<section className="results-empty-state" aria-live="polite"><h2>No reported availability for “{q}”</h2><p>Availability is unknown, not necessarily out of stock.</p><div className="results-empty-actions"><Link href={`/search?q=${encodeURIComponent(q)}`} className="results-empty-primary">Search all counties <ArrowRight size={15}/></Link><Link href="/facilities" className="results-empty-secondary">Browse facilities</Link></div></section>:<section className={styles.startPrompt}><span><Search size={20}/></span><div><h2>Start with a medicine search</h2></div></section>}
 
-    {q&&(points.length>0||origin||ranked.length>0)&&<MapPanel points={points} origin={origin}/>}
-    <p className="muted results-disclaimer"><MapPin size={14}/> Availability may change. Call the facility before travelling.</p>
+    {points.length>0&&<MapPanel points={points} origin={origin}/>}
+    {ranked.length>0&&<p className="muted results-disclaimer"><MapPin size={14}/> Availability may change. Call the facility before travelling.</p>}
   </div></main>;
 }
