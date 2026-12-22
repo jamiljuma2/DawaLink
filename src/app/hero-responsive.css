@@ -558,3 +558,8 @@
 .editorial-footer .brand img{max-height:70px}
 .auth-brand img{width:180px!important;height:auto!important;max-height:70px!important}
 @media(max-width:680px){.editorial-nav{height:74px;gap:10px}.editorial-header .brand{max-width:150px;padding:3px 6px;border-radius:8px}.editorial-header .brand img{max-height:56px}.auth-brand img{width:150px!important;max-height:58px!important}}
+.editorial-feature{isolation:isolate;background-color:#f4faf8;background-size:cover;background-position:right center}
+.editorial-feature::before{position:absolute;z-index:0;inset:0;content:"";background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.42) 38%,rgba(255,255,255,.08) 100%);pointer-events:none}
+.editorial-feature.feature-stock{background-image:url('/med1.webp')}
+.editorial-feature.feature-nearby{background-image:url('/med2-facility.webp');background-size:cover;background-position:center center}
+.editorial-feature h3,.editorial-feature p,.editorial-feature>a{z-index:1}
