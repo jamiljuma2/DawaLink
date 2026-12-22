@@ -18,7 +18,7 @@ export default function AuthShell({
       <section className="auth-card">
         <div className="auth-form-panel">
           <Link href="/" className="auth-brand" aria-label="MedKenya home">
-            <Image src="/medkenya-wordmark.webp" alt="MedKenya — Find Medicines. Find Care." width={1200} height={465} priority />
+            <Image src="/medkenya-logo.webp" alt="MedKenya — Find Medicines. Find Care." width={1200} height={455} priority />
           </Link>
           <div className={eyebrow === 'Sign up' ? 'auth-form-content auth-signup-content' : 'auth-form-content'}>
             <div className="auth-tabs" aria-label="Authentication options">
