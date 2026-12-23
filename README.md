@@ -1,4 +1,4 @@
-# DawaLink Kenya — medicine availability discovery
+# MedKenya — medicine availability and healthcare referral
 
 Next.js App Router foundation for a cross-facility medicine discovery and referral service. It keeps public discovery separate from facility inventory, requires verified facilities for public results, records inventory events, and supports all 47 Kenyan counties.
 
